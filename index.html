@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pustaka Interaktif: Bahasa Indonesia Kelas 7</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .prose-custom ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+        .prose-custom ol {
+            list-style-type: decimal;
+            padding-left: 20px;
+        }
+        .sidebar-link.active {
+            background-color: #4f46e5;
+            color: white;
+            font-weight: 600;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .quiz-option.correct {
+            background-color: #dcfce7; /* green-100 */
+            border-color: #22c55e; /* green-500 */
+            color: #166534; /* green-800 */
+        }
+        .quiz-option.incorrect {
+            background-color: #fee2e2; /* red-100 */
+            border-color: #ef4444; /* red-500 */
+            color: #991b1b; /* red-800 */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition-colors duration-300">
+
+    <!-- Main Container -->
+    <div class="flex flex-col md:flex-row min-h-screen">
+
+        <!-- Sidebar -->
+        <aside class="w-full md:w-64 bg-white dark:bg-gray-800 shadow-lg p-6 flex-shrink-0">
+            <h1 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400 mb-6">Pustaka Interaktif</h1>
+            <nav id="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="sidebar-link block p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 mb-2" data-target="content-home">Beranda</a></li>
+                    <li><a href="#" class="sidebar-link block p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 mb-2" data-target="content-bab-1">Bab 1: Jelajah Nusantara</a></li>
+                    <li><a href="#" class="sidebar-link block p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 mb-2" data-target="content-bab-2">Bab 2: Dunia Imajinasi</a></li>
+                    <li><a href="#" class="sidebar-link block p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 mb-2" data-target="content-bab-3">Bab 3: Hal Baik bagi Tubuh</a></li>
+                    <li><a href="#" class="sidebar-link block p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 mb-2" data-target="content-bab-4">Bab 4: Aksi Pelindung Bumi</a></li>
+                    <li><a href="#" class="sidebar-link block p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 mb-2" data-target="content-bab-5">Bab 5: Membuka Gerbang Dunia</a></li>
+                    <li><a href="#" class="sidebar-link block p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 mb-2" data-target="content-bab-6">Bab 6: Sampaikan Melalui Surat</a></li>
+                    <li><a href="#" class="sidebar-link block p-3 rounded-lg bg-indigo-500 text-white hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-700 transition-all duration-200 mt-4" data-target="content-kuis"><strong>Kuis Akhir</strong></a></li>
+                </ul>
+            </nav>
+            <div class="mt-8">
+                <label for="theme-toggle" class="flex items-center cursor-pointer">
+                    <span class="mr-3 text-sm font-medium">Mode Gelap</span>
+                    <div class="relative">
+                        <input type="checkbox" id="theme-toggle" class="sr-only">
+                        <div class="block bg-gray-600 w-14 h-8 rounded-full"></div>
+                        <div class="dot absolute left-1 top-1 bg-white w-6 h-6 rounded-full transition"></div>
+                    </div>
+                </label>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6 md:p-10 overflow-auto">
+            <div class="max-w-4xl mx-auto">
+
+                <!-- Home Section -->
+                <section id="content-home" class="content-section active">
+                    <div class="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg">
+                        <h2 class="text-4xl font-bold mb-4 text-indigo-700 dark:text-indigo-300">Selamat Datang di Pembelajaran Bahasa Indonesia Kelas 7!</h2>
+                        <p class="text-lg mb-6">Website ini dirancang untuk membantu Anda menjelajahi dunia Bahasa Indonesia dengan cara yang interaktif dan menyenangkan. Materi diadaptasi dari Buku Siswa Bahasa Indonesia SMP Kelas VII Kurikulum Merdeka.</p>
+                        <p class="mb-4">Pilih bab yang ingin Anda pelajari dari menu di sebelah kiri. Setiap bab berisi:</p>
+                        <ul class="list-disc list-inside mb-6 space-y-2 text-lg">
+                            <li><span class="font-semibold text-indigo-500">Materi Lengkap:</span> Penjelasan detail yang mudah dipahami.</li>
+                            <li><span class="font-semibold text-indigo-500">Contoh Praktis:</span> Ilustrasi penerapan konsep dalam kehidupan sehari-hari.</li>
+                            <li><span class="font-semibold text-indigo-500">Rangkuman:</span> Poin-poin penting untuk mengulas kembali.</li>
+                        </ul>
+                        <p class="text-lg">Setelah selesai belajar, uji pemahaman Anda dengan mengerjakan <strong class="text-indigo-500">Kuis Akhir</strong>. Selamat belajar dan berpetualang di dunia bahasa!</p>
+                    </div>
+                </section>
+
+                <!-- Chapter Content Sections -->
+                <!-- BAB 1 -->
+                <section id="content-bab-1" class="content-section prose-custom">
+                    <h2 class="text-3xl font-bold mb-6 border-b-2 border-indigo-500 pb-2">Bab 1: Jelajah Nusantara - Teks Deskripsi</h2>
+                    <div class="space-y-8">
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h3 class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Pengantar</h3>
+                            <p>Teks deskripsi adalah teks yang bertujuan menggambarkan suatu objek (tempat, orang, benda, suasana) secara jelas dan terperinci. Tujuannya agar pembaca seolah-olah dapat melihat, mendengar, mencium, dan merasakan langsung apa yang digambarkan.</p>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h3 class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Penjelasan: Ciri-Ciri Teks Deskripsi</h3>
+                            <ul>
+                                <li><strong>Melibatkan Pancaindra:</strong> Menggunakan kata-kata yang merangsang penglihatan (warna, bentuk), pendengaran (suara), penciuman (bau), perabaan (tekstur), dan pengecapan (rasa).</li>
+                                <li><strong>Kata Konkret:</strong> Menggunakan kata-kata yang maknanya mudah diserap pancaindra, seperti <i>gunung, pantai, kue, danau</i>.</li>
+                                <li><strong>Kalimat Perincian:</strong> Menguraikan objek dengan detail. Contoh: "Pemandangannya indah" dirinci menjadi "Langit jingga, gunung-gunung kokoh, dan danau berkilau."</li>
+                                <li><strong>Majas Personifikasi:</strong> Memberikan sifat manusia pada benda mati. Contoh: "Angin yang bertiup memainkan rambut."</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h3 class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Contoh: Deskripsi Pantan Terong</h3>
+                            <blockquote class="border-l-4 border-indigo-500 pl-4 italic text-gray-600 dark:text-gray-400">
+                                "Dari ketinggian 1.830 meter di atas permukaan laut, kami dapat melihat warna langit yang jingga terkena semburat sinar matahari di balik deretan gunung-gunung yang kokoh. Warna itu kontras sekali dengan perbukitan yang hijau, perkebunan, lembah-lembah yang sangat cantik, dan Kota Takengon yang terlihat kecil dari sini."
+                            </blockquote>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h3 class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Rangkuman</h3>
+                            <p>Teks deskripsi mengajak pembaca untuk "mengalami" suatu objek melalui tulisan. Kunci utamanya adalah penggunaan bahasa yang detail, konkret, dan imajinatif untuk melukiskan objek dari sudut pandang penulis.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BAB 2 -->
+                <section id="content-bab-2" class="content-section prose-custom">
+                    <h2 class="text-3xl font-bold mb-6 border-b-2 border-indigo-500 pb-2">Bab 2: Berkelana di Dunia Imajinasi - Puisi Rakyat & Cerita Fantasi</h2>
+                     <div class="space-y-8">
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h3 class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Pengantar</h3>
+                            <p>Dunia imajinasi dituangkan dalam berbagai karya sastra, seperti puisi rakyat yang terikat aturan dan cerita fantasi yang penuh khayalan. Keduanya mengajak kita berkelana ke dunia yang berbeda dari kenyataan.</p>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h3 class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Penjelasan: Puisi Rakyat</h3>
+                            <p>Puisi rakyat adalah sastra lisan yang diwariskan turun-temurun dan terikat oleh aturan-aturan tertentu.</p>
+                            <ul>
+                                <li><strong>Pantun:</strong> Terdiri dari 4 baris, bersajak a-b-a-b. Baris 1-2 adalah sampiran, baris 3-4 adalah isi.</li>
+                                <li><strong>Gurindam:</strong> Terdiri dari 2 baris, bersajak a-a. Baris pertama adalah syarat/sebab, baris kedua adalah jawaban/akibat.</li>
+                                <li><strong>Syair:</strong> Terdiri dari 4 baris, bersajak a-a-a-a. Semua baris adalah isi dan membentuk satu kesatuan cerita.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h3 class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Penjelasan: Cerita Fantasi</h3>
+                            <p>Cerita fantasi adalah cerita fiksi yang bersifat imajinatif. Unsur-unsurnya tidak ada dalam dunia nyata.</p>
+                             <ul>
+                                <li><strong>Unsur-unsur:</strong> Tokoh dengan kekuatan magis, latar tempat dan waktu yang tidak nyata, dan alur cerita yang penuh keajaiban.</li>
+                                <li><strong>Struktur Alur:</strong> Orientasi (pengenalan), Komplikasi (muncul masalah), dan Resolusi (penyelesaian masalah).</li>
+                            </ul>
+                        </div>
+                         <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h3 class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Rangkuman</h3>
+                            <p>Puisi rakyat dan cerita fantasi adalah jendela ke dunia imajinasi. Puisi rakyat mengajarkan nilai-nilai melalui bahasa yang indah dan terstruktur, sementara cerita fantasi melatih daya khayal dan kreativitas melalui kisah-kisah yang tak terbatas.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BAB 3 -->
+                <section id="content-bab-3" class="content-section prose-custom">
+                    <h2 class="text-3xl font-bold mb-6 border-b-2 border-indigo-500 pb-2">Bab 3: Hal yang Baik bagi Tubuh - Teks Prosedur</h2>
+                    <div class="space-y-8">
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h3 class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Pengantar</h3>
+                            <p>Teks prosedur adalah teks yang memberikan petunjuk, panduan, atau instruksi untuk melakukan sesuatu secara berurutan. Teks ini sangat berguna dalam kehidupan sehari-hari, mulai dari resep masakan hingga panduan penggunaan alat.</p>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h3 class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Penjelasan: Struktur & Ciri Kebahasaan</h3>
+                            <p><strong>Struktur Teks Prosedur:</strong></p>
+                            <ol>
+                                <li><strong>Tujuan:</strong> Pengantar yang menjelaskan tujuan dari prosedur yang akan dilakukan.</li>
+                                <li><strong>Alat dan Bahan:</strong> Daftar alat atau bahan yang diperlukan (opsional, tidak selalu ada).</li>
+                                <li><strong>Langkah-langkah:</strong> Urutan tindakan yang harus dilakukan secara runtut.</li>
+                                <li><strong>Penutup:</strong> Berisi simpulan atau ajakan untuk mencoba (opsional).</li>
+                            </ol>
+                            <p class="mt-4"><strong>Ciri Kebahasaan:</strong></p>
+                            <ul>
+                                <li>Menggunakan kalimat perintah (imperatif): "<em>Masukkan</em> adonan...", "<em>Aduk</em> hingga rata!".</li>
+                                <li>Menggunakan kata keterangan (adverbia) cara, alat, dan tujuan: "aduk <em>dengan perlahan</em>", "potong <em>dengan pisau</em>".</li>
+                                <li>Menggunakan kalimat ajakan atau larangan.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h3 class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Contoh: Membuat Sorbet Buah</h3>
+                            <blockquote class="border-l-4 border-indigo-500 pl-4 italic text-gray-600 dark:text-gray-400">
+                                "Pertama-tama, <strong>cuci</strong> stroberi sampai bersih, lalu <strong>buang</strong> daun dan tangkainya. Berikutnya, <strong>campur</strong> dan <strong>hancurkan</strong> semua bahan dengan blender. Terakhir, <strong>simpanlah</strong> dalam freezer minimal selama satu jam."
+                            </blockquote>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h3 class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Rangkuman</h3>
+                            <p>Teks prosedur berfungsi sebagai panduan agar kita bisa melakukan suatu pekerjaan dengan benar dan efisien. Kunci utamanya adalah langkah-langkah yang jelas, runtut, dan penggunaan kalimat perintah yang efektif.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BAB 4 -->
+                 <section id="content-bab-4" class="content-section prose-custom">
+                    <h2 class="text-3xl font-bold mb-6 border-b-2 border-indigo-500 pb-2">Bab 4: Aksi Nyata Para Pelindung Bumi - Teks Berita</h2>
+                    <div class="space-y-8">
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h3 class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Pengantar</h3>
+                            <p>Teks berita adalah teks yang melaporkan suatu kejadian, peristiwa, atau informasi mengenai sesuatu yang telah atau sedang terjadi. Informasi yang disampaikan harus berdasarkan fakta (faktual) dan terkini (aktual).</p>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h3 class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Penjelasan: Unsur dan Struktur Berita</h3>
+                            <p><strong>Unsur Berita (5W+1H atau ADIKSIMBA):</strong></p>
+                            <ul>
+                                <li><strong>Apa (What):</strong> Peristiwa apa yang terjadi?</li>
+                                <li><strong>Di mana (Where):</strong> Di mana peristiwa itu terjadi?</li>
+                                <li><strong>Kapan (When):</strong> Kapan peristiwa itu terjadi?</li>
+                                <li><strong>Siapa (Who):</strong> Siapa saja yang terlibat?</li>
+                                <li><strong>Mengapa (Why):</strong> Mengapa peristiwa itu bisa terjadi?</li>
+                                <li><strong>Bagaimana (How):</strong> Bagaimana proses terjadinya peristiwa?</li>
+                            </ul>
+                             <p class="mt-4"><strong>Struktur Piramida Terbalik:</strong></p>
+                            <ol>
+                                <li><strong>Judul Berita:</strong> Mewakili inti berita.</li>
+                                <li><strong>Teras Berita (Lead):</strong> Paragraf pertama yang merangkum unsur terpenting (biasanya Apa, Siapa, Kapan, Di mana).</li>
+                                <li><strong>Isi Berita (Body):</strong> Menjelaskan unsur Mengapa dan Bagaimana secara rinci.</li>
+                                <li><strong>Kaki Berita:</strong> Informasi tambahan yang kurang penting.</li>
+                            </ol>
+                        </div>
+                         <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h3 class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Membedakan Fakta dan Hoaks</h3>
+                             <p>Berita yang baik selalu berdasarkan fakta. Hati-hati dengan hoaks (berita bohong) yang seringkali menggunakan judul provokatif, tidak menyertakan sumber yang jelas, dan cenderung berisi opini subjektif daripada fakta objektif.</p>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h3 class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Rangkuman</h3>
+                            <p>Menjadi pembaca berita yang cerdas berarti mampu mengidentifikasi unsur-unsur penting dalam berita dan membedakan mana informasi yang berupa fakta dan mana yang hoaks. Selalu periksa sumber dan kelengkapan informasi.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BAB 5 -->
+                <section id="content-bab-5" class="content-section prose-custom">
+                    <h2 class="text-3xl font-bold mb-6 border-b-2 border-indigo-500 pb-2">Bab 5: Membuka Gerbang Dunia - Menanggapi Buku</h2>
+                     <div class="space-y-8">
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h3 class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Pengantar</h3>
+                            <p>Membaca buku membuka wawasan kita. Setelah membaca, kita bisa memberikan tanggapan atau resensi untuk berbagi pandangan tentang buku tersebut. Tanggapan ini membantu orang lain memahami kelebihan dan kekurangan sebuah karya.</p>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h3 class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Penjelasan: Buku Fiksi vs Nonfiksi</h3>
+                             <ul>
+                                <li><strong>Buku Fiksi:</strong> Berisi cerita rekaan atau khayalan (novel, cerpen, komik). Unsur utamanya adalah tema, alur, tokoh, latar, dan amanat.</li>
+                                <li><strong>Buku Nonfiksi:</strong> Berisi informasi berdasarkan fakta atau kenyataan (buku pelajaran, biografi, ensiklopedia). Unsur utamanya adalah data, fakta, dan gagasan penulis.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h3 class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Penjelasan: Struktur Teks Tanggapan (Resensi)</h3>
+                             <ol>
+                                <li><strong>Konteks:</strong> Pengenalan karya yang akan ditanggapi. Meliputi judul, penulis, penerbit, dan gambaran umum.</li>
+                                <li><strong>Deskripsi:</strong> Uraian singkat isi buku (sinopsis jika fiksi, atau ringkasan gagasan jika nonfiksi).</li>
+                                <li><strong>Penilaian:</strong> Pendapat pribadi penanggap mengenai kelebihan dan kekurangan buku, baik dari segi isi, bahasa, maupun tampilan.</li>
+                            </ol>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h3 class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Rangkuman</h3>
+                            <p>Menanggapi buku adalah kegiatan menilai sebuah karya secara objektif. Sebuah tanggapan yang baik harus mencakup pengenalan buku, deskripsi isi, dan penilaian yang seimbang antara kelebihan dan kekurangan karya tersebut.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BAB 6 -->
+                <section id="content-bab-6" class="content-section prose-custom">
+                    <h2 class="text-3xl font-bold mb-6 border-b-2 border-indigo-500 pb-2">Bab 6: Sampaikan Melalui Surat</h2>
+                    <div class="space-y-8">
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h3 class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Pengantar</h3>
+                            <p>Surat adalah sarana komunikasi tertulis untuk menyampaikan informasi. Meskipun teknologi berkembang, etika dan struktur penulisan surat tetap penting untuk dipelajari agar pesan tersampaikan dengan baik dan santun.</p>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h3 class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Penjelasan: Surat Pribadi vs Surat Resmi</h3>
+                            <ul>
+                                <li><strong>Surat Pribadi:</strong> Bersifat personal, ditulis dari individu ke individu lain (teman, keluarga). Bahasanya cenderung santai dan akrab, namun tetap sopan. Strukturnya lebih bebas.</li>
+                                <li><strong>Surat Resmi:</strong> Bersifat formal, mewakili instansi/lembaga. Digunakan untuk keperluan resmi seperti undangan, permohonan, atau pemberitahuan. Bahasanya harus baku, singkat, dan jelas. Strukturnya sangat terikat aturan, seperti harus ada kop surat, nomor surat, perihal, dan lampiran.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h3 class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Unsur-Unsur Penting dalam Surat</h3>
+                            <p>Baik surat pribadi maupun resmi memiliki unsur-unsur dasar seperti:</p>
+                            <ul>
+                                <li><strong>Tanggal Surat:</strong> Menunjukkan kapan surat dibuat.</li>
+                                <li><strong>Alamat Tujuan:</strong> Kepada siapa surat ditujukan.</li>
+                                <li><strong>Salam Pembuka:</strong> Sapaan di awal surat ("Dengan hormat," atau "Hai, Sahabatku,").</li>
+                                <li><strong>Isi Surat:</strong> Inti pesan yang ingin disampaikan.</li>
+                                <li><strong>Salam Penutup:</strong> Penutup surat ("Hormat kami," atau "Salam hangat,").</li>
+                                <li><strong>Nama Pengirim:</strong> Identitas penulis surat.</li>
+                            </ul>
+                            <p class="mt-2">Surat resmi memiliki tambahan seperti kop surat, nomor, lampiran, dan perihal.</p>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                            <h3 class="text-2xl font-semibold mb-3 text-indigo-600 dark:text-indigo-400">Rangkuman</h3>
+                            <p>Memahami perbedaan surat pribadi dan resmi membantu kita berkomunikasi sesuai konteks. Kunci komunikasi tertulis yang efektif adalah kejelasan pesan, kesantunan bahasa, dan kesesuaian struktur dengan tujuan surat.</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Quiz Section -->
+                <section id="content-kuis" class="content-section">
+                    <h2 class="text-3xl font-bold mb-6 border-b-2 border-indigo-500 pb-2">Kuis Akhir Pemahaman</h2>
+                    <p class="mb-8">Uji pemahamanmu terhadap seluruh materi dengan menjawab 20 pertanyaan berikut. Pilih jawaban yang paling tepat!</p>
+                    <div id="quiz-container" class="space-y-10">
+                        <!-- Questions will be injected here by JavaScript -->
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // --- Dark/Light Mode Toggle ---
+        const themeToggle = document.getElementById('theme-toggle');
+        const htmlEl = document.documentElement;
+
+        // Check for saved theme in localStorage
+        if (localStorage.getItem('theme') === 'dark') {
+            htmlEl.classList.add('dark');
+            themeToggle.checked = true;
+        }
+
+        themeToggle.addEventListener('click', () => {
+            if (htmlEl.classList.contains('dark')) {
+                htmlEl.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                htmlEl.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // --- Sidebar Navigation ---
+        const sidebarLinks = document.querySelectorAll('#sidebar-nav a');
+        const contentSections = document.querySelectorAll('.content-section');
+        const homeLink = document.querySelector('a[data-target="content-home"]');
+        
+        // Set initial active state
+        homeLink.classList.add('active');
+
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+
+                // Remove active class from all links and sections
+                sidebarLinks.forEach(l => l.classList.remove('active'));
+                contentSections.forEach(s => s.classList.remove('active'));
+
+                // Add active class to the clicked link and target section
+                const targetId = link.getAttribute('data-target');
+                const targetSection = document.getElementById(targetId);
+
+                link.classList.add('active');
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                }
+            });
+        });
+
+        // --- Quiz Data and Logic ---
+        const quizData = [
+            // Bab 1
+            {
+                question: "Teks yang bertujuan melukiskan suatu objek sehingga pembaca seolah-olah melihatnya langsung disebut...",
+                options: ["Teks Narasi", "Teks Deskripsi", "Teks Prosedur", "Teks Berita"],
+                correct: 1,
+                explanation: "Teks Deskripsi bertujuan menggambarkan objek secara rinci menggunakan pancaindra, sehingga pembaca dapat membayangkan objek tersebut dengan jelas."
+            },
+            {
+                question: "Kalimat 'Ombak berkejar-kejaran di tepi pantai' menggunakan majas...",
+                options: ["Metafora", "Hiperbola", "Personifikasi", "Simile"],
+                correct: 2,
+                explanation: "Majas Personifikasi memberikan sifat atau perilaku manusia kepada benda mati. Ombak yang 'berkejar-kejaran' adalah contohnya."
+            },
+            // Bab 2
+            {
+                question: "Puisi rakyat yang terdiri dari empat baris dengan sajak a-b-a-b disebut...",
+                options: ["Gurindam", "Syair", "Mantra", "Pantun"],
+                correct: 3,
+                explanation: "Pantun memiliki ciri khas empat baris per bait, sajak a-b-a-b, di mana dua baris pertama adalah sampiran dan dua baris terakhir adalah isi."
+            },
+            {
+                question: "Tahapan dalam alur cerita fantasi di mana masalah mulai muncul dan memuncak disebut...",
+                options: ["Orientasi", "Resolusi", "Komplikasi", "Koda"],
+                correct: 2,
+                explanation: "Komplikasi adalah bagian tengah dari alur cerita di mana konflik atau masalah utama diperkenalkan dan dikembangkan hingga mencapai puncaknya (klimaks)."
+            },
+            {
+                question: "Tokoh yang memiliki kekuatan super dan latar tempat di negeri awan adalah ciri-ciri dari...",
+                options: ["Cerita Sejarah", "Biografi", "Cerita Fantasi", "Teks Prosedur"],
+                correct: 2,
+                explanation: "Cerita Fantasi ditandai oleh unsur-unsur imajinatif yang tidak ada di dunia nyata, seperti tokoh berkekuatan magis dan latar yang ajaib."
+            },
+            // Bab 3
+            {
+                question: "Bagian dari teks prosedur yang berisi urutan tindakan yang harus dilakukan adalah...",
+                options: ["Tujuan", "Alat dan Bahan", "Langkah-langkah", "Penutup"],
+                correct: 2,
+                explanation: "Langkah-langkah adalah inti dari teks prosedur yang berisi panduan kerja secara berurutan dan sistematis."
+            },
+            {
+                question: "'Aduklah adonan hingga rata!' adalah contoh kalimat...",
+                options: ["Tanya", "Perintah (Imperatif)", "Berita", "Seru"],
+                correct: 1,
+                explanation: "Kalimat Perintah (Imperatif) digunakan dalam teks prosedur untuk memberikan instruksi langsung kepada pembaca. Biasanya ditandai dengan partikel -lah atau -kan."
+            },
+            {
+                question: "Berikut ini yang BUKAN merupakan ciri teks prosedur adalah...",
+                options: ["Berisi langkah-langkah", "Menggunakan kalimat perintah", "Bersifat objektif dan runtut", "Menggunakan alur maju-mundur"],
+                correct: 3,
+                explanation: "Alur maju-mundur adalah ciri dari teks naratif/cerita, bukan teks prosedur. Teks prosedur harus disajikan secara kronologis atau runtut."
+            },
+            // Bab 4
+            {
+                question: "Unsur berita yang menjawab pertanyaan 'Kapan peristiwa terjadi?' adalah...",
+                options: ["What (Apa)", "Who (Siapa)", "When (Kapan)", "Why (Mengapa)"],
+                correct: 2,
+                explanation: "Unsur 'When' (Kapan) dalam berita berfungsi untuk memberikan informasi waktu terjadinya sebuah peristiwa."
+            },
+            {
+                question: "Struktur penulisan berita yang menempatkan informasi terpenting di awal paragraf disebut...",
+                options: ["Piramida Terbalik", "Kronologis", "Piramida Tegak", "Alur Campuran"],
+                correct: 0,
+                explanation: "Struktur Piramida Terbalik adalah kaidah penulisan berita di mana informasi paling penting diletakkan di bagian paling atas (teras berita)."
+            },
+            {
+                question: "Berita yang isinya tidak berdasarkan fakta dan bertujuan menyesatkan disebut...",
+                options: ["Opini", "Editorial", "Hoaks", "Feature"],
+                correct: 2,
+                explanation: "Hoaks atau berita bohong adalah informasi palsu yang sengaja dibuat untuk menipu atau menyesatkan pembaca."
+            },
+            // Bab 5
+            {
+                question: "Buku yang berisi cerita rekaan atau khayalan penulis, seperti novel, disebut...",
+                options: ["Buku Nonfiksi", "Buku Fiksi", "Buku Biografi", "Buku Referensi"],
+                correct: 1,
+                explanation: "Buku Fiksi adalah karya sastra yang isinya berasal dari imajinasi penulis, bukan berdasarkan kenyataan."
+            },
+            {
+                question: "Bagian dalam resensi buku yang berisi penilaian kelebihan dan kekurangan buku disebut...",
+                options: ["Konteks", "Deskripsi", "Penilaian", "Sinopsis"],
+                correct: 2,
+                explanation: "Bagian Penilaian (Evaluasi) dalam sebuah teks tanggapan atau resensi adalah tempat penanggap memberikan analisis kritisnya terhadap karya, termasuk kelebihan dan kekurangannya."
+            },
+            {
+                question: "Ringkasan isi buku yang biasanya terdapat di sampul belakang buku disebut...",
+                options: ["Glosarium", "Indeks", "Sinopsis", "Kata Pengantar"],
+                correct: 2,
+                explanation: "Sinopsis adalah ringkasan singkat dari alur cerita (untuk buku fiksi) atau gagasan utama (untuk buku nonfiksi) yang bertujuan untuk menarik minat pembaca."
+            },
+            // Bab 6
+            {
+                question: "Surat yang ditulis untuk keperluan pribadi dan ditujukan kepada teman atau keluarga adalah...",
+                options: ["Surat Resmi", "Surat Dinas", "Surat Kuasa", "Surat Pribadi"],
+                correct: 3,
+                explanation: "Surat Pribadi digunakan untuk komunikasi personal, dengan bahasa yang lebih santai dan struktur yang fleksibel."
+            },
+            {
+                question: "Unsur yang hanya ada di surat resmi dan tidak ada di surat pribadi adalah...",
+                options: ["Tanggal surat", "Salam pembuka", "Kop surat", "Nama pengirim"],
+                correct: 2,
+                explanation: "Kop surat (kepala surat) yang berisi identitas lembaga/instansi adalah ciri khas surat resmi yang tidak dimiliki oleh surat pribadi."
+            },
+            {
+                question: "Bahasa yang digunakan dalam surat resmi harus...",
+                options: ["Santai dan akrab", "Baku, singkat, dan jelas", "Puitis dan penuh majas", "Menggunakan bahasa daerah"],
+                correct: 1,
+                explanation: "Surat resmi menuntut penggunaan bahasa Indonesia yang baku (sesuai EYD/PUEBI), singkat, dan jelas agar pesan tersampaikan secara efektif dan formal."
+            },
+            // Campuran
+            {
+                question: "Mengidentifikasi unsur ADIKSIMBA paling relevan saat menganalisis teks...",
+                options: ["Puisi", "Prosedur", "Berita", "Deskripsi"],
+                correct: 2,
+                explanation: "ADIKSIMBA (Apa, Di mana, Kapan, Siapa, Mengapa, Bagaimana) atau 5W+1H adalah kerangka dasar untuk memastikan kelengkapan unsur-unsur dalam sebuah teks berita."
+            },
+            {
+                question: "Perbedaan utama antara buku fiksi dan nonfiksi terletak pada...",
+                options: ["Jumlah halaman", "Ukuran buku", "Sumber isi cerita/informasi", "Nama penerbit"],
+                correct: 2,
+                explanation: "Perbedaan mendasar adalah sumbernya. Fiksi berasal dari imajinasi/rekaan, sedangkan nonfiksi berasal dari fakta/kenyataan."
+            },
+            {
+                question: "Bagian 'sampiran' dapat ditemukan dalam jenis puisi rakyat...",
+                options: ["Syair", "Gurindam", "Mantra", "Pantun"],
+                correct: 3,
+                explanation: "Struktur pantun terdiri dari dua bagian: dua baris pertama disebut sampiran (pembayang), dan dua baris terakhir disebut isi (maksud pantun)."
+            }
+        ];
+
+        const quizContainer = document.getElementById('quiz-container');
+
+        function renderQuiz() {
+            quizData.forEach((item, index) => {
+                const questionEl = document.createElement('div');
+                questionEl.classList.add('bg-white', 'dark:bg-gray-800', 'p-6', 'rounded-lg', 'shadow-md');
+                
+                let optionsHtml = '';
+                item.options.forEach((option, optionIndex) => {
+                    optionsHtml += `<button class="quiz-option w-full text-left p-3 border-2 border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200" data-question="${index}" data-option="${optionIndex}">${option}</button>`;
+                });
+
+                questionEl.innerHTML = `
+                    <h3 class="text-xl font-semibold mb-4">${index + 1}. ${item.question}</h3>
+                    <div class="space-y-3">
+                        ${optionsHtml}
+                    </div>
+                    <div id="explanation-${index}" class="mt-4 p-4 bg-indigo-50 dark:bg-gray-700 rounded-lg hidden">
+                        <p class="font-bold text-indigo-800 dark:text-indigo-200">Pembahasan:</p>
+                        <p class="text-indigo-700 dark:text-indigo-300">${item.explanation}</p>
+                    </div>
+                `;
+                quizContainer.appendChild(questionEl);
+            });
+        }
+        
+        function handleQuizInteraction() {
+            const quizOptions = document.querySelectorAll('.quiz-option');
+            quizOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    const questionIndex = parseInt(option.getAttribute('data-question'));
+                    const selectedOptionIndex = parseInt(option.getAttribute('data-option'));
+                    const questionData = quizData[questionIndex];
+                    const questionOptions = document.querySelectorAll(`.quiz-option[data-question="${questionIndex}"]`);
+
+                    // Disable all options for this question after one click
+                    questionOptions.forEach(opt => opt.disabled = true);
+                    
+                    if (selectedOptionIndex === questionData.correct) {
+                        option.classList.add('correct');
+                    } else {
+                        option.classList.add('incorrect');
+                        questionOptions[questionData.correct].classList.add('correct');
+                    }
+                    
+                    document.getElementById(`explanation-${questionIndex}`).style.display = 'block';
+                });
+            });
+        }
+
+        renderQuiz();
+        handleQuizInteraction();
+
+    </script>
+</body>
+</html>
